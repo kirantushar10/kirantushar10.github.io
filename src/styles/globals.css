@@ -173,7 +173,7 @@
    ============================================================ */
 .site-nav {
   border-bottom: 1px solid transparent;
-  background: rgba(20, 21, 19, 0.88);
+  background: rgba(20, 21, 19, 0.97);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   transition:
@@ -182,7 +182,7 @@
 }
 .site-nav.nav-scrolled {
   border-bottom-color: var(--color-rule);
-  background-color: rgba(20, 21, 19, 0.96);
+  background-color: rgba(20, 21, 19, 0.99);
 }
 
 .nav-link {
