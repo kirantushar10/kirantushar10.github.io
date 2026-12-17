@@ -17,7 +17,7 @@ export default function HeroContent() {
         variants={item}
         className="font-mono text-xs tracking-[0.22em] text-gold uppercase mb-6"
       >
-        AI/ML Engineer · Munich, Germany
+        Data &amp; AI Engineering Intern @ Allianz Services · Munich
       </motion.p>
 
       <motion.h1
@@ -58,7 +58,7 @@ export default function HeroContent() {
         </div>
         <div className="md:col-span-5 flex md:justify-end" data-parallax="0.08">
           <p className="font-mono text-xs sm:text-sm text-dim">
-            [ AI/ML Specialist · Munich, DE ]
+            [ Allianz Services · Munich, DE ]
             <span className="caret" aria-hidden="true"></span>
           </p>
         </div>

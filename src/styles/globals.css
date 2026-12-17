@@ -173,7 +173,7 @@
    ============================================================ */
 .site-nav {
   border-bottom: 1px solid transparent;
-  background: rgba(20, 21, 19, 0.6);
+  background: rgba(20, 21, 19, 0.88);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   transition:
@@ -182,7 +182,7 @@
 }
 .site-nav.nav-scrolled {
   border-bottom-color: var(--color-rule);
-  background-color: rgba(20, 21, 19, 0.9);
+  background-color: rgba(20, 21, 19, 0.96);
 }
 
 .nav-link {
@@ -372,8 +372,8 @@
   to { transform: translateX(-50%); }
 }
 @keyframes marquee-scroll-rtl {
-  from { transform: translateX(0); }
-  to { transform: translateX(50%); }
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 .marquee-chip {
   display: inline-flex;
@@ -586,12 +586,13 @@
 .big-link {
   position: relative;
   display: inline-block;
+  line-height: 1.2;
   transition: color 0.35s ease;
 }
 .big-link::after {
   content: "";
   position: absolute;
-  inset: -0.06em -0.1em 0.04em;
+  inset: -0.08em -0.12em -0.12em;
   background: var(--color-gold);
   transform: scaleY(0);
   transform-origin: bottom;

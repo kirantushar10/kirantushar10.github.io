@@ -143,6 +143,16 @@ export const projects: Project[] = [
 
 export const experiences = [
   {
+    role: 'Data & AI Engineering Intern',
+    company: 'Allianz Services',
+    location: 'Munich, Germany',
+    period: 'Dec 2026 – Present',
+    bullets: [
+      'Working on Data & AI engineering at Allianz Services in Munich.',
+      'Focus: Generative AI, Agentic AI, Graph AI, and RAG with Python, FastAPI, and LangGraph.',
+    ],
+  },
+  {
     role: 'AI/ML Engineer Intern',
     company: 'Analog Devices',
     location: 'Munich, Germany',
