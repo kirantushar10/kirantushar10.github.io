@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#05070F">
 <meta name="author" content="Tushar Kiran">
 <meta name="description" content="Tushar Kiran is a Data & AI Engineering Intern at Allianz Services in Munich, building production LLM applications, RAG pipelines, and agentic systems.">
@@ -1073,7 +1074,7 @@ nav.main a.active::after{transform:scaleX(1)}
 #menuBtn:hover{border-color:var(--neon-dim);color:var(--cyan-soft)}
 
 /* tap targets >= 44px */
-.talk,#cmdBtn{min-height:44px}
+.talk,#cmdBtn,.talk{min-height:44px}
 .chip{min-height:44px;padding:10px 18px}
 .foot-col a,.foot-base a{min-height:44px}
 #sideRail a{min-height:44px;min-width:44px}
@@ -1195,7 +1196,12 @@ nav.main a.active::after{transform:scaleX(1)}
 @media print{
   :root{--ink:#111;--muted:#333;--faint:#555;--line:#bbb;--line-soft:#ddd}
   body{background:#fff;color:#111;font-size:12pt;padding:0}
-  .bg,.bg-vignette,.bg-grain,#boot,#progress,#pageWipe,#sideRail,#palette,  header{position:static;background:#fff;border-bottom:1px solid #bbb;backdrop-filter:none}
+  .bg,.bg-vignette,.bg-grain,#boot,#progress,#pageWipe,#sideRail,#palette,#toast,
+  #cursorRing,#cursorDot,#cursorGlow,#hudCoords,.skip-link,.scanline,.orbit,.ghost,
+  .hud-corner,.hud-readout,.kinetic,.marquee-row,.rail-controls,.rail-hint,.rail-progress,
+  .console-chips,.console-prompt,.console-bars,.telemetry .scroll-cue,#cmdBtn,#menuBtn,
+  .talk,.mobile-nav,.continue,.page-next,.prev-next,.cta-row{display:none!important}
+  header{position:static;background:#fff;border-bottom:1px solid #bbb;backdrop-filter:none}
   nav.main a{color:#333}
   .hero{min-height:0;padding:36px 0 12px}
   #graph,.hero-fade{display:none}
@@ -1694,8 +1700,176 @@ a,button{-webkit-tap-highlight-color:transparent}
   .sec-head .rule{background:#bbb;box-shadow:none;transform:scaleX(1)}
   .sec-head::after{display:none}
 }
+
+/* ===== FLUID WIDTH v11 — shell adapts to screen, no fixed 1180 column =====
+   Shell: viewport minus a fluid gutter on both sides, capped at 1760px so
+   ultrawide stays composed. Gutter: clamp(20px, 4vw, 72px).
+   360→320 · 768→707 · 1024→942 · 1440→1325 · 1920→1760 · 2560→1760 (centred) */
+:root{
+  --max:1760px;
+  --gutter:clamp(20px,4vw,72px);
+  --shell:min(calc(100vw - 2*var(--gutter)),var(--max));
+}
+.wrap{width:var(--shell);max-width:var(--max);margin-inline:auto;padding-inline:0}
+.mobile-nav{padding-inline:var(--gutter)}
+@media (min-width:1600px){body{font-size:18px}}
+
+/* nav / footer spread with the shell */
+.bar{gap:clamp(20px,2.6vw,44px)}
+nav.main{gap:clamp(22px,2.4vw,42px)}
+.brand{font-size:clamp(16.5px,1.05vw,19px)}
+.foot-grid{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.7fr));gap:clamp(36px,4vw,84px)}
+
+/* ambient layers are truly full-bleed and scale with the viewport */
+.bg-grid{background-size:clamp(64px,5vw,98px) clamp(64px,5vw,98px);
+  -webkit-mask-image:radial-gradient(72vw circle at 50% var(--grid-y,18%),#000 30%,rgba(0,0,0,.35) 100%);
+  mask-image:radial-gradient(72vw circle at 50% var(--grid-y,18%),#000 30%,rgba(0,0,0,.35) 100%)}
+.bg-glow{width:62vw;height:62vw;top:-34vw;right:-18vw}
+.aurora-a{width:54vw;height:54vw;top:-20vw;left:-16vw}
+.aurora-b{width:46vw;height:46vw;bottom:-22vw;right:-14vw}
+section::after{left:calc(50% - 50vw);right:calc(50% - 50vw)}
+
+/* hero: full-bleed stage, content on the shell */
+.hero{width:100vw;max-width:none;padding-inline:0}
+.hero-inner,.telemetry{width:var(--shell);margin-inline:auto}
+.hero::before{width:min(1500px,135vw)}
+#graph,.hero-fade,.scanline{left:0;right:0;width:100%}
+.hud-tl{left:var(--gutter)}.hud-bl{left:var(--gutter)}
+.hud-tr{right:var(--gutter)}.hud-br{right:var(--gutter)}
+.hud-readout{right:calc(var(--gutter) + 36px)}
+.orbit-c{width:min(1240px,112vw);margin-left:calc(min(1240px,112vw) / -2)}
+.orbit-a{width:min(920px,96vw);margin-left:calc(min(920px,96vw) / -2)}
+.orbit-b{width:min(680px,74vw);margin-left:calc(min(680px,74vw) / -2)}
+.giant{font-size:clamp(64px,12.8vw,248px)}
+.hero-headline{font-size:clamp(30px,3.3vw,58px);max-width:24em}
+.lede{font-size:clamp(18px,1.25vw,21px);max-width:46em}
+.console{width:min(920px,100%);max-width:920px;
+  padding:clamp(24px,2vw,34px) clamp(26px,2.4vw,42px) clamp(22px,1.8vw,32px)}
+.trace{font-size:clamp(13.5px,.85vw,15.5px)}
+.telemetry{gap:14px clamp(28px,4vw,76px)}
+
+/* sections stretch; only long-form text keeps a readable measure */
+.sec-head h2{font-size:clamp(21px,1.6vw,26px)}
+.ghost{font-size:clamp(96px,14vw,240px)}
+section[data-num]::before{font-size:clamp(110px,14vw,232px)}
+.kinetic-track{font-size:clamp(30px,4.8vw,76px)}
+.about-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(48px,6vw,128px)}
+.statement{font-size:clamp(28px,2.9vw,48px);max-width:19em}
+.about-copy{font-size:clamp(17px,1.1vw,19px);max-width:44em}
+.meta-row .v{max-width:40em}
+.marquee-row{width:100vw;margin-left:calc(50% - 50vw)}
+.skill-grid{gap:clamp(20px,1.8vw,32px)}
+.skill-panel{padding:clamp(30px,2.2vw,44px)}
+@media (min-width:1500px){.skill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* timeline: two columns on wide screens so bullets use the width */
+@media (min-width:1280px){
+  .timeline{padding-left:64px}
+  .job{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.55fr);
+    column-gap:clamp(48px,5vw,104px);grid-template-areas:"head list" "where list";align-items:start}
+  .job::before{left:-64px}
+  .job-head{grid-area:head;flex-direction:column;align-items:flex-start;gap:10px}
+  .job .where{grid-area:where}
+  .job ul{grid-area:list;margin-top:4px;max-width:64em}
+}
+
+/* featured rail: full-bleed, cards grow with the viewport */
+.rail{--pad:calc((100vw - var(--shell)) / 2);gap:clamp(20px,2vw,32px)}
+.card{flex-basis:clamp(500px,44vw,760px);padding:clamp(36px,3vw,54px)}
+.card h3{font-size:clamp(32px,2.6vw,44px)}
+.card .desc{font-size:clamp(16.5px,1.05vw,18px);max-width:46em}
+
+/* index tables + education spread across the shell */
+.index-head,.index-row{grid-template-columns:76px minmax(0,1.6fr) minmax(0,1fr) 48px;
+  gap:clamp(24px,3vw,56px)}
+.index-row h3{font-size:clamp(20px,1.5vw,24px)}
+.index-row .desc{max-width:48em}
+.edu-row{grid-template-columns:clamp(200px,16vw,300px) minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(32px,4vw,76px)}
+.edu-row h3{font-size:clamp(27px,2vw,34px)}
+
+/* contact finale scales up */
+.contact .big{font-size:clamp(48px,7.6vw,132px)}
+.contact .sub{font-size:clamp(18px,1.3vw,21px);max-width:38em}
+.big-link{font-size:clamp(24px,3.8vw,64px)}
+
+/* inner pages */
+.page-hero .ghost{left:calc((100% - var(--shell)) / 2)}
+.page-title{font-size:clamp(58px,8.6vw,152px)}
+.page-title.case-title{font-size:clamp(42px,5.8vw,106px);max-width:14em}
+.page-lede{font-size:clamp(19px,1.4vw,22px);max-width:42em}
+.case-meta{gap:0 clamp(36px,4vw,76px)}
+.prose-large{font-size:clamp(19px,1.5vw,24px);max-width:46em}
+.steps{gap:clamp(18px,1.8vw,28px)}
+.step{padding:clamp(28px,2.2vw,42px)}
+@media (min-width:1500px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.outcome-panel{padding:clamp(40px,3.4vw,64px)}
+.outcome-panel p{font-size:clamp(23px,2.6vw,38px);max-width:30em}
+.work-featured{gap:clamp(24px,2.4vw,40px)}
+.work-card h3{font-size:clamp(30px,3vw,48px)}
+.work-card-cols{gap:24px clamp(40px,5vw,92px)}
+.prev-next,.page-next{gap:clamp(18px,2vw,32px)}
+.prev-next .t,.page-next .t{font-size:clamp(25px,2vw,32px)}
+.cta-band .sub{max-width:38em}
+.arch-panel{padding:clamp(26px,2.4vw,44px) clamp(24px,2.6vw,48px) clamp(22px,2vw,36px)}
+.palette-box{width:min(680px,100%)}
+
+/* side rail only where the gutter can hold it without touching content */
+#sideRail{right:clamp(16px,1.8vw,34px)}
+@media (max-width:1500px){#sideRail{display:none}}
+
+/* tablet */
+@media (max-width:1020px){
+  .console{width:min(720px,100%);max-width:720px}
+  .about-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+/* mobile: unchanged measures, shell = viewport minus 20px gutters */
+@media (max-width:700px){
+  .giant{font-size:clamp(56px,16.5vw,92px)}
+  .hero-headline{font-size:clamp(28px,7.6vw,34px)}
+  .lede{font-size:18px;max-width:34em}
+  .console{width:100%;padding:24px 26px 22px}
+  .trace{font-size:12.5px}
+  .statement{font-size:clamp(26px,7.4vw,32px);max-width:none}
+  .card{flex-basis:min(560px,88vw);padding:32px 28px 30px}
+  .card h3{font-size:27px}
+  .skill-panel{padding:28px 26px}
+  .index-row{grid-template-columns:34px minmax(0,1fr) 28px;gap:14px}
+  .index-row h3{font-size:20px}
+  .edu-row{grid-template-columns:1fr;gap:12px}
+  .edu-row h3{font-size:24px}
+  .ghost{font-size:clamp(46px,12vw,96px)}
+  section[data-num]::before{font-size:clamp(72px,20vw,110px)}
+  .kinetic-track{font-size:clamp(30px,8vw,44px)}
+  .page-title{font-size:clamp(48px,14.5vw,72px)}
+  .page-title.case-title{font-size:clamp(36px,10.5vw,52px)}
+  .page-lede{font-size:18px}
+  .contact .big{font-size:clamp(44px,13vw,64px)}
+  .big-link{font-size:clamp(22px,6.4vw,30px)}
+  .arch-panel{padding:20px 16px 16px}
+  .orbit-a{width:min(560px,128vw);margin-left:calc(min(560px,128vw) / -2)}
+  .orbit-b{width:min(400px,96vw);margin-left:calc(min(400px,96vw) / -2)}
+  .orbit-c{width:min(720px,160vw);margin-left:calc(min(720px,160vw) / -2)}
+  .hud-tl,.hud-bl{left:14px}.hud-tr,.hud-br{right:14px}
+  .foot-grid{grid-template-columns:1fr;gap:36px}
+  .telemetry{gap:10px 22px}
+}
+/* v12 bug fixes: contain hero paint (orbit dots must not widen the page),
+   button gradient starts at indigo so dark label text keeps AA contrast */
+.hero,.marquee-row,.kinetic,.rail,.card,.skill-panel,.console,.arch-panel,
+.step,.outcome-panel,.index-row,.page-hero,.bg{contain:paint}
+.talk,.btn-neon{background:linear-gradient(92deg,#818CF8,#67E8F9 55%,#34F5C5);background-size:170% 100%}
+#cmdBtn,.talk{min-height:44px}
+@media (max-width:700px){.hud-corner{width:14px;height:14px;top:10px}.hud-bl,.hud-br{top:auto;bottom:10px}.hud-tl,.hud-bl{left:10px}.hud-tr,.hud-br{right:10px}}
+@media (prefers-reduced-motion:reduce){.palette-box{animation:none}}
+@media print{
+  .wrap,.hero-inner,.telemetry{width:auto}
+  .hero{width:auto}
+  .marquee-row{width:auto;margin-left:0}
+}
 </style>
-<noscript><style is:inline>.reveal,.reveal:not(.in){opacity:1;transform:none;clip-path:none}#boot{display:none}.giant .line,.contact .big .line{transform:none;animation:none}.sec-head .rule{transform:scaleX(1)}.statement .w{opacity:1}</style></noscript>
+<noscript><style is:inline>.reveal,.reveal:not(.in){opacity:1;transform:none;clip-path:none}#boot,#menuBtn,#cmdBtn,#cursorRing,#cursorDot,#cursorGlow,#sideRail,#pageWipe,.marquee-row,.console-chips,.rail-controls{display:none!important}.giant .line,.contact .big .line{transform:none;animation:none}.sec-head .rule{transform:scaleX(1)}.statement .w{opacity:1}.view[hidden]{display:block!important}.mobile-nav{display:block}.hero{min-height:0}.rail{overflow:visible;flex-wrap:wrap;width:auto;margin-left:0}.rail .card{flex:1 1 100%}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -1751,8 +1925,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     <a href="#/experience" data-nav="experience">Experience</a>
     <a href="#/about" data-nav="about">About</a>
     <a href="#/contact" data-nav="contact">Contact</a>
-    <a href="https://github.com/kirantushar10" target="_blank" rel="noopener">GitHub ↗</a>
-    <a href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/kirantushar10" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
   </nav>
 </header>
 
@@ -1974,49 +2148,49 @@ a,button{-webkit-tap-highlight-color:transparent}
       <span class="aside">Project / Stack / Link</span></div>
     <div class="index-head" aria-hidden="true"><span>№</span><span>Project</span><span>Stack</span><span></span></div>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/CI-CD-Pipeline-for-Dockerized-Flask-Application" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/CI-CD-Pipeline-for-Dockerized-Flask-Application" target="_blank" rel="noopener noreferrer">
       <span class="no">01</span>
       <span><h3>Automated CI/CD Flask Pipeline</h3>
       <p class="desc">Automated CI/CD pipeline using Pytest, Docker, and GitHub Actions for continuous build-test-deploy on every commit.</p></span>
       <span class="stack">Docker · GitHub Actions<br>Flask · Pytest</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Apache-Airflow-ETL-With-Postgres-and-API" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Apache-Airflow-ETL-With-Postgres-and-API" target="_blank" rel="noopener noreferrer">
       <span class="no">02</span>
       <span><h3>Enterprise Airflow &amp; Postgres ETL</h3>
       <p class="desc">Production-style Airflow pipeline pulling NASA APOD API data, transforming JSON payloads, and loading into Dockerized Postgres via custom hooks.</p></span>
       <span class="stack">Apache Airflow · PostgreSQL<br>Docker · ETL</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/NVIDIA-NIM-RAG-Demo" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/NVIDIA-NIM-RAG-Demo" target="_blank" rel="noopener noreferrer">
       <span class="no">03</span>
       <span><h3>NVIDIA NIM Document QA Assistant</h3>
       <p class="desc">Interactive Streamlit app leveraging NVIDIA Inference Microservices, FAISS vector search, and LLaMA 3.3 (70B) for deep document QA.</p></span>
       <span class="stack">NVIDIA NIM · LLaMA 3.3<br>FAISS · Streamlit</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Text-Summarization-using-LangChain-and-Groq-LLaMA" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Text-Summarization-using-LangChain-and-Groq-LLaMA" target="_blank" rel="noopener noreferrer">
       <span class="no">04</span>
       <span><h3>Multi-Strategy Summarizer</h3>
       <p class="desc">High-speed document summarizer supporting Stuff, Map-Reduce, and Refine chain architectures with multilingual output and token telemetry.</p></span>
       <span class="stack">LangChain · Groq<br>LLaMA 3.1 · NLP</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/HamletGPT-Next-Word-Prediction-with-LSTM-and-GRU" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/HamletGPT-Next-Word-Prediction-with-LSTM-and-GRU" target="_blank" rel="noopener noreferrer">
       <span class="no">05</span>
       <span><h3>HamletGPT: LSTM vs GRU</h3>
       <p class="desc">Architectural benchmark of LSTM vs GRU trained on Hamlet, deployed with a side-by-side interactive predictor.</p></span>
       <span class="stack">LSTM · GRU<br>TensorFlow · Streamlit</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/IMDB-Movie-Review-Sentiment-Analyzer-using-RNN" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/IMDB-Movie-Review-Sentiment-Analyzer-using-RNN" target="_blank" rel="noopener noreferrer">
       <span class="no">06</span>
       <span><h3>Movie Review Sentiment Analysis</h3>
       <p class="desc">RNN binary classification model built with Keras/TensorFlow for real-time movie review sentiment inference.</p></span>
       <span class="stack">RNN · Keras<br>NLP · Streamlit</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Stock-Market-Analysis-and-Time-Series-Forecasting" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Stock-Market-Analysis-and-Time-Series-Forecasting" target="_blank" rel="noopener noreferrer">
       <span class="no">07</span>
       <span><h3>Financial Analytics &amp; ARIMA Forecasts</h3>
       <p class="desc">Financial dashboard computing technical indicators (RSI, MACD) and 30-day ARIMA price forecasts.</p></span>
       <span class="stack">ARIMA · Time Series<br>yfinance · Plotly</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/ANN-Classification-Churn" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/ANN-Classification-Churn" target="_blank" rel="noopener noreferrer">
       <span class="no">08</span>
       <span><h3>Customer Churn Prediction</h3>
       <p class="desc">End-to-end deep learning churn classifier with Keras &amp; Scikit-learn, deployed with an interactive web GUI.</p></span>
@@ -2055,8 +2229,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       <p class="k">Get in touch</p>
       <a class="big-link" href="mailto:kirantushar10@gmail.com">kirantushar10@gmail.com</a>
       <div class="social-row">
-        <a class="btn btn-outline magnetic" href="https://github.com/kirantushar10" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-outline magnetic" href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-outline magnetic" href="https://github.com/kirantushar10" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn btn-outline magnetic" href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </section>
@@ -2105,49 +2279,49 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="sec-head reveal"><span class="no">04·2</span><h2>More builds</h2><span class="rule"></span><span class="aside">Project / Stack / Link</span></div>
       <div class="index-head" aria-hidden="true"><span>№</span><span>Project</span><span>Stack</span><span></span></div>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/CI-CD-Pipeline-for-Dockerized-Flask-Application" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/CI-CD-Pipeline-for-Dockerized-Flask-Application" target="_blank" rel="noopener noreferrer">
       <span class="no">01</span>
       <span><h3>Automated CI/CD Flask Pipeline</h3>
       <p class="desc">Automated CI/CD pipeline using Pytest, Docker, and GitHub Actions for continuous build-test-deploy on every commit.</p></span>
       <span class="stack">Docker · GitHub Actions<br>Flask · Pytest</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Apache-Airflow-ETL-With-Postgres-and-API" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Apache-Airflow-ETL-With-Postgres-and-API" target="_blank" rel="noopener noreferrer">
       <span class="no">02</span>
       <span><h3>Enterprise Airflow &amp; Postgres ETL</h3>
       <p class="desc">Production-style Airflow pipeline pulling NASA APOD API data, transforming JSON payloads, and loading into Dockerized Postgres via custom hooks.</p></span>
       <span class="stack">Apache Airflow · PostgreSQL<br>Docker · ETL</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/NVIDIA-NIM-RAG-Demo" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/NVIDIA-NIM-RAG-Demo" target="_blank" rel="noopener noreferrer">
       <span class="no">03</span>
       <span><h3>NVIDIA NIM Document QA Assistant</h3>
       <p class="desc">Interactive Streamlit app leveraging NVIDIA Inference Microservices, FAISS vector search, and LLaMA 3.3 (70B) for deep document QA.</p></span>
       <span class="stack">NVIDIA NIM · LLaMA 3.3<br>FAISS · Streamlit</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Text-Summarization-using-LangChain-and-Groq-LLaMA" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Text-Summarization-using-LangChain-and-Groq-LLaMA" target="_blank" rel="noopener noreferrer">
       <span class="no">04</span>
       <span><h3>Multi-Strategy Summarizer</h3>
       <p class="desc">High-speed document summarizer supporting Stuff, Map-Reduce, and Refine chain architectures with multilingual output and token telemetry.</p></span>
       <span class="stack">LangChain · Groq<br>LLaMA 3.1 · NLP</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/HamletGPT-Next-Word-Prediction-with-LSTM-and-GRU" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/HamletGPT-Next-Word-Prediction-with-LSTM-and-GRU" target="_blank" rel="noopener noreferrer">
       <span class="no">05</span>
       <span><h3>HamletGPT: LSTM vs GRU</h3>
       <p class="desc">Architectural benchmark of LSTM vs GRU trained on Hamlet, deployed with a side-by-side interactive predictor.</p></span>
       <span class="stack">LSTM · GRU<br>TensorFlow · Streamlit</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/IMDB-Movie-Review-Sentiment-Analyzer-using-RNN" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/IMDB-Movie-Review-Sentiment-Analyzer-using-RNN" target="_blank" rel="noopener noreferrer">
       <span class="no">06</span>
       <span><h3>Movie Review Sentiment Analysis</h3>
       <p class="desc">RNN binary classification model built with Keras/TensorFlow for real-time movie review sentiment inference.</p></span>
       <span class="stack">RNN · Keras<br>NLP · Streamlit</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Stock-Market-Analysis-and-Time-Series-Forecasting" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/Stock-Market-Analysis-and-Time-Series-Forecasting" target="_blank" rel="noopener noreferrer">
       <span class="no">07</span>
       <span><h3>Financial Analytics &amp; ARIMA Forecasts</h3>
       <p class="desc">Financial dashboard computing technical indicators (RSI, MACD) and 30-day ARIMA price forecasts.</p></span>
       <span class="stack">ARIMA · Time Series<br>yfinance · Plotly</span><span class="arr" aria-hidden="true">↗</span></a>
 
-    <a class="index-row spot reveal" href="https://github.com/kirantushar10/ANN-Classification-Churn" target="_blank" rel="noopener">
+    <a class="index-row spot reveal" href="https://github.com/kirantushar10/ANN-Classification-Churn" target="_blank" rel="noopener noreferrer">
       <span class="no">08</span>
       <span><h3>Customer Churn Prediction</h3>
       <p class="desc">End-to-end deep learning churn classifier with Keras &amp; Scikit-learn, deployed with an interactive web GUI.</p></span>
@@ -2175,7 +2349,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="meta-rows case-meta reveal">
       <div class="meta-row"><p class="k">Role</p><p class="v">Design &amp; Implementation</p></div>
       <div class="meta-row"><p class="k">Stack</p><p class="v">LangChain · Groq (LLaMA 3) · ChromaDB · Hugging Face · LangSmith · Python</p></div>
-      <div class="meta-row"><p class="k">Source</p><p class="v"><a class="meta-link" href="https://github.com/kirantushar10/Conversational-RAG-Assistant" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="meta-row"><p class="k">Source</p><p class="v"><a class="meta-link" href="https://github.com/kirantushar10/Conversational-RAG-Assistant" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p></div>
     </div>
     <section aria-label="Overview">
       <div class="sec-head reveal"><span class="no">01</span><h2>Overview</h2><span class="rule"></span></div>
@@ -2197,14 +2371,14 @@ a,button{-webkit-tap-highlight-color:transparent}
     <section aria-label="Architecture">
       <div class="sec-head reveal"><span class="no">04</span><h2>Architecture</h2><span class="rule"></span><span class="aside">system flow</span></div>
       <div class="arch-panel spot reveal"><svg class="arch-svg" viewBox="0 0 1120 500" role="img" aria-label="Architecture: user query flows through a history-aware retriever into ChromaDB semantic search, then Groq LLaMA 3 produces the answer. WebBaseLoader documents are embedded with all-MiniLM-L6-v2 into ChromaDB. ChatMessageHistory provides the memory loop and LangSmith provides tracing.">
-<path id="rag-e1" class="arch-edge " d="M166,218 H218" marker-end="url(#archArrow)"/><path id="rag-e2" class="arch-edge " d="M422,218 H474" marker-end="url(#archArrow)"/><path id="rag-e3" class="arch-edge " d="M672,218 H724" marker-end="url(#archArrow)"/><path id="rag-e4" class="arch-edge " d="M900,218 H946" marker-end="url(#archArrow)"/><path id="rag-e5" class="arch-edge " d="M486,72 H538" marker-end="url(#archArrow)"/><path id="rag-e6" class="arch-edge " d="M654,104 V128 Q654,140 642,140 H589 Q577,140 577,152 V168" marker-end="url(#archArrow)"/><path id="rag-e7" class="arch-edge arch-edge-loop" d="M326,372 V268" marker-end="url(#archArrow)"/><path id="rag-e8" class="arch-edge arch-edge-loop" d="M1029,260 V462 H326 V456" marker-end="url(#archArrow)"/><path id="rag-e9" class="arch-edge arch-edge-trace" d="M810,260 V364" marker-end="url(#archArrow)"/><path id="rag-e10" class="arch-edge arch-edge-trace" d="M620,260 V314 Q620,326 632,326 H750 Q762,326 762,338 V364" marker-end="url(#archArrow)"/><g class="arch-node " style="--d:0s" tabindex="0" data-edges="rag-e1 rag-e8"><title>User query</title><rect x="16" y="176" width="150" height="84" rx="16"/><circle class="arch-dot" cx="32" cy="192" r="3.5"/><text class="arch-t" x="91" y="212">User query</text><text class="arch-s" x="91" y="236">multi-turn</text></g><g class="arch-node " style="--d:0.7s" tabindex="0" data-edges="rag-e1 rag-e2 rag-e7"><title>History-aware retriever</title><rect x="226" y="176" width="196" height="84" rx="16"/><circle class="arch-dot" cx="242" cy="192" r="3.5"/><text class="arch-t" x="324" y="212">History-aware retriever</text><text class="arch-s" x="324" y="236">query rewrite</text></g><g class="arch-node " style="--d:1.4s" tabindex="0" data-edges="rag-e2 rag-e3 rag-e6 rag-e10"><title>ChromaDB</title><rect x="482" y="176" width="190" height="84" rx="16"/><circle class="arch-dot" cx="498" cy="192" r="3.5"/><text class="arch-t" x="577" y="212">ChromaDB</text><text class="arch-s" x="577" y="236">semantic search</text></g><g class="arch-node " style="--d:2.1s" tabindex="0" data-edges="rag-e3 rag-e4 rag-e9"><title>Groq LLaMA 3</title><rect x="732" y="176" width="168" height="84" rx="16"/><circle class="arch-dot" cx="748" cy="192" r="3.5"/><text class="arch-t" x="816" y="212">Groq LLaMA 3</text><text class="arch-s" x="816" y="236">LangChain</text></g><g class="arch-node arch-node-end" style="--d:2.8s" tabindex="0" data-edges="rag-e4 rag-e8"><title>Answer</title><rect x="954" y="176" width="150" height="84" rx="16"/><circle class="arch-dot" cx="970" cy="192" r="3.5"/><text class="arch-t" x="1029" y="212">Answer</text><text class="arch-s" x="1029" y="236">context-aware Q&amp;A</text></g><g class="arch-node " style="--d:0.35s" tabindex="0" data-edges="rag-e5"><title>WebBaseLoader</title><rect x="286" y="40" width="200" height="64" rx="16"/><circle class="arch-dot" cx="302" cy="56" r="3.5"/><text class="arch-t" x="386" y="66">WebBaseLoader</text><text class="arch-s" x="386" y="88">documents</text></g><g class="arch-node " style="--d:1.05s" tabindex="0" data-edges="rag-e5 rag-e6"><title>all-MiniLM-L6-v2</title><rect x="546" y="40" width="216" height="64" rx="16"/><circle class="arch-dot" cx="562" cy="56" r="3.5"/><text class="arch-t" x="654" y="66">all-MiniLM-L6-v2</text><text class="arch-s" x="654" y="88">Hugging Face embeddings</text></g><g class="arch-node arch-node-loop" style="--d:3.5s" tabindex="0" data-edges="rag-e7 rag-e8"><title>ChatMessageHistory</title><rect x="218" y="372" width="216" height="76" rx="16"/><circle class="arch-dot" cx="234" cy="388" r="3.5"/><text class="arch-t" x="326" y="404">ChatMessageHistory</text><text class="arch-s" x="326" y="428">RunnableWithMessageHistory</text></g><g class="arch-node arch-node-trace" style="--d:4.2s" tabindex="0" data-edges="rag-e9 rag-e10"><title>LangSmith</title><rect x="722" y="372" width="176" height="76" rx="16"/><circle class="arch-dot" cx="738" cy="388" r="3.5"/><text class="arch-t" x="810" y="404">LangSmith</text><text class="arch-s" x="810" y="428">tracing · observability</text></g><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0s" repeatCount="indefinite"><mpath href="#rag-e1"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.45s" repeatCount="indefinite"><mpath href="#rag-e2"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.9s" repeatCount="indefinite"><mpath href="#rag-e3"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="1.35s" repeatCount="indefinite"><mpath href="#rag-e4"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="0.2s" repeatCount="indefinite"><mpath href="#rag-e5"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.95s" begin="0.85s" repeatCount="indefinite"><mpath href="#rag-e6"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="4.8s" begin="1.9s" repeatCount="indefinite"><mpath href="#rag-e8"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="0.7s" begin="2.6s" repeatCount="indefinite"><mpath href="#rag-e7"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="1.8s" repeatCount="indefinite"><mpath href="#rag-e9"/></animateMotion></circle><text class="arch-note" x="700" y="448">multi-turn memory loop</text></svg><ol class="arch-flow" aria-hidden="true"><li style="--d:0.0s"><b>User query</b><span>multi-turn</span></li><li style="--d:0.7s"><b>History-aware retriever</b><span>query rewrite</span></li><li style="--d:1.4s"><b>ChromaDB</b><span>semantic search · all-MiniLM-L6-v2 embeddings · WebBaseLoader documents</span></li><li style="--d:2.0999999999999996s"><b>Groq LLaMA 3</b><span>LangChain</span></li><li style="--d:2.8s"><b>Answer</b><span>context-aware Q&amp;A</span></li><li style="--d:3.5s"><b>ChatMessageHistory</b><span>RunnableWithMessageHistory — memory loop</span></li><li style="--d:4.199999999999999s"><b>LangSmith</b><span>tracing · observability</span></li></ol></div>
+<path id="rag-e1" class="arch-edge " d="M166,218 H218" marker-end="url(#archArrow)"/><path id="rag-e2" class="arch-edge " d="M422,218 H474" marker-end="url(#archArrow)"/><path id="rag-e3" class="arch-edge " d="M672,218 H724" marker-end="url(#archArrow)"/><path id="rag-e4" class="arch-edge " d="M900,218 H946" marker-end="url(#archArrow)"/><path id="rag-e5" class="arch-edge " d="M486,72 H538" marker-end="url(#archArrow)"/><path id="rag-e6" class="arch-edge " d="M654,104 V128 Q654,140 642,140 H589 Q577,140 577,152 V168" marker-end="url(#archArrow)"/><path id="rag-e7" class="arch-edge arch-edge-loop" d="M326,372 V268" marker-end="url(#archArrow)"/><path id="rag-e8" class="arch-edge arch-edge-loop" d="M1029,260 V462 H326 V456" marker-end="url(#archArrow)"/><path id="rag-e9" class="arch-edge arch-edge-trace" d="M810,260 V364" marker-end="url(#archArrow)"/><path id="rag-e10" class="arch-edge arch-edge-trace" d="M620,260 V314 Q620,326 632,326 H750 Q762,326 762,338 V364" marker-end="url(#archArrow)"/><g class="arch-node " style="--d:0s" tabindex="0" data-edges="rag-e1 rag-e8"><title>User query</title><rect x="16" y="176" width="150" height="84" rx="16"/><circle class="arch-dot" cx="32" cy="192" r="3.5"/><text class="arch-t" x="91" y="212">User query</text><text class="arch-s" x="91" y="236">multi-turn</text></g><g class="arch-node " style="--d:0.7s" tabindex="0" data-edges="rag-e1 rag-e2 rag-e7"><title>History-aware retriever</title><rect x="226" y="176" width="196" height="84" rx="16"/><circle class="arch-dot" cx="242" cy="192" r="3.5"/><text class="arch-t" x="324" y="212">History-aware retriever</text><text class="arch-s" x="324" y="236">query rewrite</text></g><g class="arch-node " style="--d:1.4s" tabindex="0" data-edges="rag-e2 rag-e3 rag-e6 rag-e10"><title>ChromaDB</title><rect x="482" y="176" width="190" height="84" rx="16"/><circle class="arch-dot" cx="498" cy="192" r="3.5"/><text class="arch-t" x="577" y="212">ChromaDB</text><text class="arch-s" x="577" y="236">semantic search</text></g><g class="arch-node " style="--d:2.1s" tabindex="0" data-edges="rag-e3 rag-e4 rag-e9"><title>Groq LLaMA 3</title><rect x="732" y="176" width="168" height="84" rx="16"/><circle class="arch-dot" cx="748" cy="192" r="3.5"/><text class="arch-t" x="816" y="212">Groq LLaMA 3</text><text class="arch-s" x="816" y="236">LangChain</text></g><g class="arch-node arch-node-end" style="--d:2.8s" tabindex="0" data-edges="rag-e4 rag-e8"><title>Answer</title><rect x="954" y="176" width="150" height="84" rx="16"/><circle class="arch-dot" cx="970" cy="192" r="3.5"/><text class="arch-t" x="1029" y="212">Answer</text><text class="arch-s" x="1029" y="236">context-aware Q&amp;A</text></g><g class="arch-node " style="--d:0.35s" tabindex="0" data-edges="rag-e5"><title>WebBaseLoader</title><rect x="286" y="40" width="200" height="64" rx="16"/><circle class="arch-dot" cx="302" cy="56" r="3.5"/><text class="arch-t" x="386" y="66">WebBaseLoader</text><text class="arch-s" x="386" y="88">documents</text></g><g class="arch-node " style="--d:1.05s" tabindex="0" data-edges="rag-e5 rag-e6"><title>all-MiniLM-L6-v2</title><rect x="546" y="40" width="216" height="64" rx="16"/><circle class="arch-dot" cx="562" cy="56" r="3.5"/><text class="arch-t" x="654" y="66">all-MiniLM-L6-v2</text><text class="arch-s" x="654" y="88">Hugging Face embeddings</text></g><g class="arch-node arch-node-loop" style="--d:3.5s" tabindex="0" data-edges="rag-e7 rag-e8"><title>ChatMessageHistory</title><rect x="218" y="372" width="216" height="76" rx="16"/><circle class="arch-dot" cx="234" cy="388" r="3.5"/><text class="arch-t" x="326" y="404">ChatMessageHistory</text><text class="arch-s" x="326" y="428">RunnableWithMessageHistory</text></g><g class="arch-node arch-node-trace" style="--d:4.2s" tabindex="0" data-edges="rag-e9 rag-e10"><title>LangSmith</title><rect x="722" y="372" width="176" height="76" rx="16"/><circle class="arch-dot" cx="738" cy="388" r="3.5"/><text class="arch-t" x="810" y="404">LangSmith</text><text class="arch-s" x="810" y="428">tracing · observability</text></g><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0s" repeatCount="indefinite"><mpath href="#rag-e1"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.45s" repeatCount="indefinite"><mpath href="#rag-e2"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.9s" repeatCount="indefinite"><mpath href="#rag-e3"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="1.35s" repeatCount="indefinite"><mpath href="#rag-e4"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="0.2s" repeatCount="indefinite"><mpath href="#rag-e5"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.95s" begin="0.85s" repeatCount="indefinite"><mpath href="#rag-e6"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="4.8s" begin="1.9s" repeatCount="indefinite"><mpath href="#rag-e8"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="0.7s" begin="2.6s" repeatCount="indefinite"><mpath href="#rag-e7"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="1.8s" repeatCount="indefinite"><mpath href="#rag-e9"/></animateMotion></circle><text class="arch-note" x="700" y="448">multi-turn memory loop</text></svg><ol class="arch-flow"><li style="--d:0.0s"><b>User query</b><span>multi-turn</span></li><li style="--d:0.7s"><b>History-aware retriever</b><span>query rewrite</span></li><li style="--d:1.4s"><b>ChromaDB</b><span>semantic search · all-MiniLM-L6-v2 embeddings · WebBaseLoader documents</span></li><li style="--d:2.0999999999999996s"><b>Groq LLaMA 3</b><span>LangChain</span></li><li style="--d:2.8s"><b>Answer</b><span>context-aware Q&amp;A</span></li><li style="--d:3.5s"><b>ChatMessageHistory</b><span>RunnableWithMessageHistory — memory loop</span></li><li style="--d:4.199999999999999s"><b>LangSmith</b><span>tracing · observability</span></li></ol></div>
     </section>
     <section aria-label="Outcome">
       <div class="sec-head reveal"><span class="no">05</span><h2>Outcome</h2><span class="rule"></span></div>
       <div class="outcome-panel spot reveal"><p>A conversational assistant that answers multi-turn questions over live web content with low-latency Groq inference, full retrieval context, and end-to-end pipeline observability via LangSmith.</p></div>
       <ul class="pills stack-pills reveal"><li>LangChain</li><li>Groq (LLaMA 3)</li><li>ChromaDB</li><li>Hugging Face</li><li>LangSmith</li><li>Python</li></ul>
       <div class="cta-row reveal">
-        <a class="btn btn-neon magnetic" href="https://github.com/kirantushar10/Conversational-RAG-Assistant" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn btn-neon magnetic" href="https://github.com/kirantushar10/Conversational-RAG-Assistant" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <a class="btn btn-outline magnetic" href="#/contact">Get in Touch</a>
       </div>
     </section>
@@ -2230,7 +2404,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="meta-rows case-meta reveal">
       <div class="meta-row"><p class="k">Role</p><p class="v">Design &amp; Implementation</p></div>
       <div class="meta-row"><p class="k">Stack</p><p class="v">LangChain · LangGraph · Groq (LLaMA) · FAISS · Hugging Face · LangSmith · Python</p></div>
-      <div class="meta-row"><p class="k">Source</p><p class="v"><a class="meta-link" href="https://github.com/kirantushar10/Search-Engine-with-Tools-and-Agents" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="meta-row"><p class="k">Source</p><p class="v"><a class="meta-link" href="https://github.com/kirantushar10/Search-Engine-with-Tools-and-Agents" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p></div>
     </div>
     <section aria-label="Overview">
       <div class="sec-head reveal"><span class="no">01</span><h2>Overview</h2><span class="rule"></span></div>
@@ -2250,14 +2424,14 @@ a,button{-webkit-tap-highlight-color:transparent}
     <section aria-label="Architecture">
       <div class="sec-head reveal"><span class="no">04</span><h2>Architecture</h2><span class="rule"></span><span class="aside">system flow</span></div>
       <div class="arch-panel spot reveal"><svg class="arch-svg" viewBox="0 0 1120 520" role="img" aria-label="Architecture: a query enters a LangChain and LangGraph agent router using Groq LLaMA reasoning, which routes to Wikipedia, ArXiv, or a web loader and retriever with FAISS and Hugging Face embeddings. Results are synthesized into a grounded answer, with LangSmith tracing.">
-<path id="ag-e1" class="arch-edge " d="M144,260 H196" marker-end="url(#archArrow)"/><path id="ag-e2" class="arch-edge " d="M416,232 H454 Q466,232 466,220 V110 Q466,98 478,98 H484" marker-end="url(#archArrow)"/><path id="ag-e3" class="arch-edge " d="M416,260 H484" marker-end="url(#archArrow)"/><path id="ag-e4" class="arch-edge " d="M416,288 H454 Q466,288 466,300 V410 Q466,422 478,422 H484" marker-end="url(#archArrow)"/><path id="ag-e5" class="arch-edge " d="M716,98 H744 Q756,98 756,110 V224 Q756,236 768,236" marker-end="url(#archArrow)"/><path id="ag-e6" class="arch-edge " d="M716,260 H768" marker-end="url(#archArrow)"/><path id="ag-e7" class="arch-edge " d="M716,422 H744 Q756,422 756,410 V296 Q756,284 768,284" marker-end="url(#archArrow)"/><path id="ag-e8" class="arch-edge " d="M948,260 H972" marker-end="url(#archArrow)"/><path id="ag-e9" class="arch-edge arch-edge-trace" d="M310,324 V396" marker-end="url(#archArrow)"/><g class="arch-node " style="--d:0s" tabindex="0" data-edges="ag-e1"><title>Query</title><rect x="12" y="214" width="132" height="92" rx="16"/><circle class="arch-dot" cx="28" cy="230" r="3.5"/><text class="arch-t" x="78" y="266">Query</text></g><g class="arch-node " style="--d:0.7s" tabindex="0" data-edges="ag-e1 ag-e2 ag-e3 ag-e4 ag-e9"><title>LangChain · LangGraph</title><rect x="204" y="196" width="212" height="128" rx="16"/><circle class="arch-dot" cx="220" cy="212" r="3.5"/><text class="arch-t" x="310" y="238">LangChain · LangGraph</text><text class="arch-s" x="310" y="262">agent router</text><text class="arch-s" x="310" y="281">Groq (LLaMA) reasoning</text></g><g class="arch-node " style="--d:1.4s" tabindex="0" data-edges="ag-e2 ag-e5"><title>Wikipedia</title><rect x="492" y="56" width="224" height="84" rx="16"/><circle class="arch-dot" cx="508" cy="72" r="3.5"/><text class="arch-t" x="604" y="92">Wikipedia</text><text class="arch-s" x="604" y="116">encyclopedic facts</text></g><g class="arch-node " style="--d:1.75s" tabindex="0" data-edges="ag-e3 ag-e6"><title>ArXiv</title><rect x="492" y="218" width="224" height="84" rx="16"/><circle class="arch-dot" cx="508" cy="234" r="3.5"/><text class="arch-t" x="604" y="254">ArXiv</text><text class="arch-s" x="604" y="278">academic papers</text></g><g class="arch-node " style="--d:2.1s" tabindex="0" data-edges="ag-e4 ag-e7"><title>Web loader + retriever</title><rect x="492" y="380" width="224" height="84" rx="16"/><circle class="arch-dot" cx="508" cy="396" r="3.5"/><text class="arch-t" x="604" y="416">Web loader + retriever</text><text class="arch-s" x="604" y="440">FAISS · Hugging Face embeddings</text></g><g class="arch-node " style="--d:2.8s" tabindex="0" data-edges="ag-e5 ag-e6 ag-e7 ag-e8"><title>Synthesis</title><rect x="776" y="214" width="172" height="92" rx="16"/><circle class="arch-dot" cx="792" cy="230" r="3.5"/><text class="arch-t" x="862" y="254">Synthesis</text><text class="arch-s arch-s-sm" x="862" y="278">Search · Fetch · Process</text></g><g class="arch-node arch-node-end" style="--d:3.5s" tabindex="0" data-edges="ag-e8"><title>Grounded answer</title><rect x="980" y="214" width="128" height="92" rx="16"/><circle class="arch-dot" cx="996" cy="230" r="3.5"/><text class="arch-t" x="1044" y="266">Grounded answer</text></g><g class="arch-node arch-node-trace" style="--d:4.2s" tabindex="0" data-edges="ag-e9"><title>LangSmith</title><rect x="204" y="404" width="212" height="72" rx="16"/><circle class="arch-dot" cx="220" cy="420" r="3.5"/><text class="arch-t" x="310" y="436">LangSmith</text><text class="arch-s" x="310" y="460">tracing · observability</text></g><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0s" repeatCount="indefinite"><mpath href="#ag-e1"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="1.5s" begin="0.45s" repeatCount="indefinite"><mpath href="#ag-e2"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="0.45s" repeatCount="indefinite"><mpath href="#ag-e3"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="1.5s" begin="0.45s" repeatCount="indefinite"><mpath href="#ag-e4"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="1.5s" begin="1.95s" repeatCount="indefinite"><mpath href="#ag-e5"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="1.15s" repeatCount="indefinite"><mpath href="#ag-e6"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="1.5s" begin="1.95s" repeatCount="indefinite"><mpath href="#ag-e7"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="0.7s" begin="3.2s" repeatCount="indefinite"><mpath href="#ag-e8"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="1.2s" repeatCount="indefinite"><mpath href="#ag-e9"/></animateMotion></circle></svg><ol class="arch-flow" aria-hidden="true"><li style="--d:0.0s"><b>Query</b></li><li style="--d:0.7s"><b>LangChain · LangGraph</b><span>agent router · Groq (LLaMA) reasoning</span></li><li style="--d:1.4s"><b>Wikipedia</b><span>encyclopedic facts</span></li><li style="--d:2.0999999999999996s"><b>ArXiv</b><span>academic papers</span></li><li style="--d:2.8s"><b>Web loader + retriever</b><span>FAISS · Hugging Face embeddings</span></li><li style="--d:3.5s"><b>Synthesis</b><span>Search · Fetch · Process</span></li><li style="--d:4.199999999999999s"><b>Grounded answer</b></li><li style="--d:4.8999999999999995s"><b>LangSmith</b><span>tracing · observability</span></li></ol></div>
+<path id="ag-e1" class="arch-edge " d="M144,260 H196" marker-end="url(#archArrow)"/><path id="ag-e2" class="arch-edge " d="M416,232 H454 Q466,232 466,220 V110 Q466,98 478,98 H484" marker-end="url(#archArrow)"/><path id="ag-e3" class="arch-edge " d="M416,260 H484" marker-end="url(#archArrow)"/><path id="ag-e4" class="arch-edge " d="M416,288 H454 Q466,288 466,300 V410 Q466,422 478,422 H484" marker-end="url(#archArrow)"/><path id="ag-e5" class="arch-edge " d="M716,98 H744 Q756,98 756,110 V224 Q756,236 768,236" marker-end="url(#archArrow)"/><path id="ag-e6" class="arch-edge " d="M716,260 H768" marker-end="url(#archArrow)"/><path id="ag-e7" class="arch-edge " d="M716,422 H744 Q756,422 756,410 V296 Q756,284 768,284" marker-end="url(#archArrow)"/><path id="ag-e8" class="arch-edge " d="M948,260 H972" marker-end="url(#archArrow)"/><path id="ag-e9" class="arch-edge arch-edge-trace" d="M310,324 V396" marker-end="url(#archArrow)"/><g class="arch-node " style="--d:0s" tabindex="0" data-edges="ag-e1"><title>Query</title><rect x="12" y="214" width="132" height="92" rx="16"/><circle class="arch-dot" cx="28" cy="230" r="3.5"/><text class="arch-t" x="78" y="266">Query</text></g><g class="arch-node " style="--d:0.7s" tabindex="0" data-edges="ag-e1 ag-e2 ag-e3 ag-e4 ag-e9"><title>LangChain · LangGraph</title><rect x="204" y="196" width="212" height="128" rx="16"/><circle class="arch-dot" cx="220" cy="212" r="3.5"/><text class="arch-t" x="310" y="238">LangChain · LangGraph</text><text class="arch-s" x="310" y="262">agent router</text><text class="arch-s" x="310" y="281">Groq (LLaMA) reasoning</text></g><g class="arch-node " style="--d:1.4s" tabindex="0" data-edges="ag-e2 ag-e5"><title>Wikipedia</title><rect x="492" y="56" width="224" height="84" rx="16"/><circle class="arch-dot" cx="508" cy="72" r="3.5"/><text class="arch-t" x="604" y="92">Wikipedia</text><text class="arch-s" x="604" y="116">encyclopedic facts</text></g><g class="arch-node " style="--d:1.75s" tabindex="0" data-edges="ag-e3 ag-e6"><title>ArXiv</title><rect x="492" y="218" width="224" height="84" rx="16"/><circle class="arch-dot" cx="508" cy="234" r="3.5"/><text class="arch-t" x="604" y="254">ArXiv</text><text class="arch-s" x="604" y="278">academic papers</text></g><g class="arch-node " style="--d:2.1s" tabindex="0" data-edges="ag-e4 ag-e7"><title>Web loader + retriever</title><rect x="492" y="380" width="224" height="84" rx="16"/><circle class="arch-dot" cx="508" cy="396" r="3.5"/><text class="arch-t" x="604" y="416">Web loader + retriever</text><text class="arch-s" x="604" y="440">FAISS · Hugging Face embeddings</text></g><g class="arch-node " style="--d:2.8s" tabindex="0" data-edges="ag-e5 ag-e6 ag-e7 ag-e8"><title>Synthesis</title><rect x="776" y="214" width="172" height="92" rx="16"/><circle class="arch-dot" cx="792" cy="230" r="3.5"/><text class="arch-t" x="862" y="254">Synthesis</text><text class="arch-s arch-s-sm" x="862" y="278">Search · Fetch · Process</text></g><g class="arch-node arch-node-end" style="--d:3.5s" tabindex="0" data-edges="ag-e8"><title>Grounded answer</title><rect x="980" y="214" width="128" height="92" rx="16"/><circle class="arch-dot" cx="996" cy="230" r="3.5"/><text class="arch-t" x="1044" y="266">Grounded answer</text></g><g class="arch-node arch-node-trace" style="--d:4.2s" tabindex="0" data-edges="ag-e9"><title>LangSmith</title><rect x="204" y="404" width="212" height="72" rx="16"/><circle class="arch-dot" cx="220" cy="420" r="3.5"/><text class="arch-t" x="310" y="436">LangSmith</text><text class="arch-s" x="310" y="460">tracing · observability</text></g><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0s" repeatCount="indefinite"><mpath href="#ag-e1"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="1.5s" begin="0.45s" repeatCount="indefinite"><mpath href="#ag-e2"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="0.45s" repeatCount="indefinite"><mpath href="#ag-e3"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="1.5s" begin="0.45s" repeatCount="indefinite"><mpath href="#ag-e4"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="1.5s" begin="1.95s" repeatCount="indefinite"><mpath href="#ag-e5"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="1.15s" repeatCount="indefinite"><mpath href="#ag-e6"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="1.5s" begin="1.95s" repeatCount="indefinite"><mpath href="#ag-e7"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="0.7s" begin="3.2s" repeatCount="indefinite"><mpath href="#ag-e8"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="0.7s" begin="1.2s" repeatCount="indefinite"><mpath href="#ag-e9"/></animateMotion></circle></svg><ol class="arch-flow"><li style="--d:0.0s"><b>Query</b></li><li style="--d:0.7s"><b>LangChain · LangGraph</b><span>agent router · Groq (LLaMA) reasoning</span></li><li style="--d:1.4s"><b>Wikipedia</b><span>encyclopedic facts</span></li><li style="--d:2.0999999999999996s"><b>ArXiv</b><span>academic papers</span></li><li style="--d:2.8s"><b>Web loader + retriever</b><span>FAISS · Hugging Face embeddings</span></li><li style="--d:3.5s"><b>Synthesis</b><span>Search · Fetch · Process</span></li><li style="--d:4.199999999999999s"><b>Grounded answer</b></li><li style="--d:4.8999999999999995s"><b>LangSmith</b><span>tracing · observability</span></li></ol></div>
     </section>
     <section aria-label="Outcome">
       <div class="sec-head reveal"><span class="no">05</span><h2>Outcome</h2><span class="rule"></span></div>
       <div class="outcome-panel spot reveal"><p>A search experience that adapts its source per query — Search, Fetch, Process, Trace — with the agent handling routing and synthesis automatically, and full observability of every decision.</p></div>
       <ul class="pills stack-pills reveal"><li>LangChain</li><li>LangGraph</li><li>Groq (LLaMA)</li><li>FAISS</li><li>Hugging Face</li><li>LangSmith</li><li>Python</li></ul>
       <div class="cta-row reveal">
-        <a class="btn btn-neon magnetic" href="https://github.com/kirantushar10/Search-Engine-with-Tools-and-Agents" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn btn-neon magnetic" href="https://github.com/kirantushar10/Search-Engine-with-Tools-and-Agents" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <a class="btn btn-outline magnetic" href="#/contact">Get in Touch</a>
       </div>
     </section>
@@ -2283,7 +2457,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="meta-rows case-meta reveal">
       <div class="meta-row"><p class="k">Role</p><p class="v">Design &amp; Implementation</p></div>
       <div class="meta-row"><p class="k">Stack</p><p class="v">DVC · MLflow · DagsHub · GitHub Actions · Scikit-learn · Docker · Python</p></div>
-      <div class="meta-row"><p class="k">Source</p><p class="v"><a class="meta-link" href="https://github.com/kirantushar10/Machine-Learning-Pipeline-with-DVC-MLflow-and-DagsHub" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="meta-row"><p class="k">Source</p><p class="v"><a class="meta-link" href="https://github.com/kirantushar10/Machine-Learning-Pipeline-with-DVC-MLflow-and-DagsHub" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p></div>
     </div>
     <section aria-label="Overview">
       <div class="sec-head reveal"><span class="no">01</span><h2>Overview</h2><span class="rule"></span></div>
@@ -2303,14 +2477,14 @@ a,button{-webkit-tap-highlight-color:transparent}
     <section aria-label="Architecture">
       <div class="sec-head reveal"><span class="no">04</span><h2>Architecture</h2><span class="rule"></span><span class="aside">system flow</span></div>
       <div class="arch-panel spot reveal"><svg class="arch-svg" viewBox="0 0 1120 440" role="img" aria-label="Architecture: data is versioned with DVC and stored on DagsHub, training runs a scikit-learn RandomForest, MLflow tracks experiments and the model registry, GitHub Actions runs CI/CD, and Docker handles containerized deployment.">
-<path id="ml-e1" class="arch-edge " d="M180,136 H232" marker-end="url(#archArrow)"/><path id="ml-e2" class="arch-edge " d="M408,136 H460" marker-end="url(#archArrow)"/><path id="ml-e3" class="arch-edge " d="M636,136 H688" marker-end="url(#archArrow)"/><path id="ml-e4" class="arch-edge " d="M888,136 H940" marker-end="url(#archArrow)"/><path id="ml-e5" class="arch-edge " d="M1028,180 V244 Q1028,256 1016,256 H804 Q792,256 792,268 V292" marker-end="url(#archArrow)"/><path id="ml-e6" class="arch-edge " d="M792,388 V416 H536 V396" marker-end="url(#archArrow)"/><path id="ml-e7" class="arch-edge arch-edge-trace" d="M552,180 V220 Q552,232 564,232 H652 Q664,232 664,244 V332 Q664,344 676,344 H688" marker-end="url(#archArrow)"/><g class="arch-node " style="--d:0s" tabindex="0" data-edges="ml-e1"><title>Data</title><rect x="12" y="92" width="168" height="88" rx="16"/><circle class="arch-dot" cx="28" cy="108" r="3.5"/><text class="arch-t" x="96" y="130">Data</text><text class="arch-s" x="96" y="154">ingestion · validation</text></g><g class="arch-node " style="--d:0.7s" tabindex="0" data-edges="ml-e1 ml-e2"><title>DVC</title><rect x="240" y="92" width="168" height="88" rx="16"/><circle class="arch-dot" cx="256" cy="108" r="3.5"/><text class="arch-t" x="324" y="130">DVC</text><text class="arch-s" x="324" y="154">data versioning</text></g><g class="arch-node " style="--d:1.4s" tabindex="0" data-edges="ml-e2 ml-e3 ml-e7"><title>DagsHub</title><rect x="468" y="92" width="168" height="88" rx="16"/><circle class="arch-dot" cx="484" cy="108" r="3.5"/><text class="arch-t" x="552" y="130">DagsHub</text><text class="arch-s" x="552" y="154">remote storage</text></g><g class="arch-node " style="--d:2.1s" tabindex="0" data-edges="ml-e3 ml-e4"><title>Training</title><rect x="696" y="92" width="192" height="88" rx="16"/><circle class="arch-dot" cx="712" cy="108" r="3.5"/><text class="arch-t" x="792" y="130">Training</text><text class="arch-s" x="792" y="154">scikit-learn RandomForest</text></g><g class="arch-node " style="--d:2.8s" tabindex="0" data-edges="ml-e4 ml-e5"><title>MLflow</title><rect x="948" y="92" width="160" height="88" rx="16"/><circle class="arch-dot" cx="964" cy="108" r="3.5"/><text class="arch-t" x="1028" y="130">MLflow</text><text class="arch-s" x="1028" y="154">tracking · registry</text></g><g class="arch-node " style="--d:3.5s" tabindex="0" data-edges="ml-e5 ml-e6 ml-e7"><title>GitHub Actions</title><rect x="696" y="300" width="192" height="88" rx="16"/><circle class="arch-dot" cx="712" cy="316" r="3.5"/><text class="arch-t" x="792" y="344">GitHub Actions</text><text class="arch-s" x="792" y="368">CI/CD</text></g><g class="arch-node arch-node-end" style="--d:4.2s" tabindex="0" data-edges="ml-e6"><title>Docker</title><rect x="440" y="300" width="192" height="88" rx="16"/><circle class="arch-dot" cx="456" cy="316" r="3.5"/><text class="arch-t" x="536" y="344">Docker</text><text class="arch-s" x="536" y="368">containerized deployment</text></g><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0s" repeatCount="indefinite"><mpath href="#ml-e1"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.45s" repeatCount="indefinite"><mpath href="#ml-e2"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.9s" repeatCount="indefinite"><mpath href="#ml-e3"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="1.35s" repeatCount="indefinite"><mpath href="#ml-e4"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="2s" begin="1.8s" repeatCount="indefinite"><mpath href="#ml-e5"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="2s" begin="3.7s" repeatCount="indefinite"><mpath href="#ml-e6"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="1.7s" begin="0.9s" repeatCount="indefinite"><mpath href="#ml-e7"/></animateMotion></circle></svg><ol class="arch-flow" aria-hidden="true"><li style="--d:0.0s"><b>Data</b><span>ingestion · validation</span></li><li style="--d:0.7s"><b>DVC</b><span>data versioning</span></li><li style="--d:1.4s"><b>DagsHub</b><span>remote storage</span></li><li style="--d:2.0999999999999996s"><b>Training</b><span>scikit-learn RandomForest</span></li><li style="--d:2.8s"><b>MLflow</b><span>tracking · registry</span></li><li style="--d:3.5s"><b>GitHub Actions</b><span>CI/CD</span></li><li style="--d:4.199999999999999s"><b>Docker</b><span>containerized deployment</span></li></ol></div>
+<path id="ml-e1" class="arch-edge " d="M180,136 H232" marker-end="url(#archArrow)"/><path id="ml-e2" class="arch-edge " d="M408,136 H460" marker-end="url(#archArrow)"/><path id="ml-e3" class="arch-edge " d="M636,136 H688" marker-end="url(#archArrow)"/><path id="ml-e4" class="arch-edge " d="M888,136 H940" marker-end="url(#archArrow)"/><path id="ml-e5" class="arch-edge " d="M1028,180 V244 Q1028,256 1016,256 H804 Q792,256 792,268 V292" marker-end="url(#archArrow)"/><path id="ml-e6" class="arch-edge " d="M792,388 V416 H536 V396" marker-end="url(#archArrow)"/><path id="ml-e7" class="arch-edge arch-edge-trace" d="M552,180 V220 Q552,232 564,232 H652 Q664,232 664,244 V332 Q664,344 676,344 H688" marker-end="url(#archArrow)"/><g class="arch-node " style="--d:0s" tabindex="0" data-edges="ml-e1"><title>Data</title><rect x="12" y="92" width="168" height="88" rx="16"/><circle class="arch-dot" cx="28" cy="108" r="3.5"/><text class="arch-t" x="96" y="130">Data</text><text class="arch-s" x="96" y="154">ingestion · validation</text></g><g class="arch-node " style="--d:0.7s" tabindex="0" data-edges="ml-e1 ml-e2"><title>DVC</title><rect x="240" y="92" width="168" height="88" rx="16"/><circle class="arch-dot" cx="256" cy="108" r="3.5"/><text class="arch-t" x="324" y="130">DVC</text><text class="arch-s" x="324" y="154">data versioning</text></g><g class="arch-node " style="--d:1.4s" tabindex="0" data-edges="ml-e2 ml-e3 ml-e7"><title>DagsHub</title><rect x="468" y="92" width="168" height="88" rx="16"/><circle class="arch-dot" cx="484" cy="108" r="3.5"/><text class="arch-t" x="552" y="130">DagsHub</text><text class="arch-s" x="552" y="154">remote storage</text></g><g class="arch-node " style="--d:2.1s" tabindex="0" data-edges="ml-e3 ml-e4"><title>Training</title><rect x="696" y="92" width="192" height="88" rx="16"/><circle class="arch-dot" cx="712" cy="108" r="3.5"/><text class="arch-t" x="792" y="130">Training</text><text class="arch-s" x="792" y="154">scikit-learn RandomForest</text></g><g class="arch-node " style="--d:2.8s" tabindex="0" data-edges="ml-e4 ml-e5"><title>MLflow</title><rect x="948" y="92" width="160" height="88" rx="16"/><circle class="arch-dot" cx="964" cy="108" r="3.5"/><text class="arch-t" x="1028" y="130">MLflow</text><text class="arch-s" x="1028" y="154">tracking · registry</text></g><g class="arch-node " style="--d:3.5s" tabindex="0" data-edges="ml-e5 ml-e6 ml-e7"><title>GitHub Actions</title><rect x="696" y="300" width="192" height="88" rx="16"/><circle class="arch-dot" cx="712" cy="316" r="3.5"/><text class="arch-t" x="792" y="344">GitHub Actions</text><text class="arch-s" x="792" y="368">CI/CD</text></g><g class="arch-node arch-node-end" style="--d:4.2s" tabindex="0" data-edges="ml-e6"><title>Docker</title><rect x="440" y="300" width="192" height="88" rx="16"/><circle class="arch-dot" cx="456" cy="316" r="3.5"/><text class="arch-t" x="536" y="344">Docker</text><text class="arch-s" x="536" y="368">containerized deployment</text></g><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0s" repeatCount="indefinite"><mpath href="#ml-e1"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.45s" repeatCount="indefinite"><mpath href="#ml-e2"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="0.9s" repeatCount="indefinite"><mpath href="#ml-e3"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="0.7s" begin="1.35s" repeatCount="indefinite"><mpath href="#ml-e4"/></animateMotion></circle><circle class="arch-pulse " r="3.6"><animateMotion dur="2s" begin="1.8s" repeatCount="indefinite"><mpath href="#ml-e5"/></animateMotion></circle><circle class="arch-pulse arch-pulse-m" r="3.6"><animateMotion dur="2s" begin="3.7s" repeatCount="indefinite"><mpath href="#ml-e6"/></animateMotion></circle><circle class="arch-pulse arch-pulse-v" r="3.6"><animateMotion dur="1.7s" begin="0.9s" repeatCount="indefinite"><mpath href="#ml-e7"/></animateMotion></circle></svg><ol class="arch-flow"><li style="--d:0.0s"><b>Data</b><span>ingestion · validation</span></li><li style="--d:0.7s"><b>DVC</b><span>data versioning</span></li><li style="--d:1.4s"><b>DagsHub</b><span>remote storage</span></li><li style="--d:2.0999999999999996s"><b>Training</b><span>scikit-learn RandomForest</span></li><li style="--d:2.8s"><b>MLflow</b><span>tracking · registry</span></li><li style="--d:3.5s"><b>GitHub Actions</b><span>CI/CD</span></li><li style="--d:4.199999999999999s"><b>Docker</b><span>containerized deployment</span></li></ol></div>
     </section>
     <section aria-label="Outcome">
       <div class="sec-head reveal"><span class="no">05</span><h2>Outcome</h2><span class="rule"></span></div>
       <div class="outcome-panel spot reveal"><p>A reproducible MLOps workflow where any historical experiment can be re-run from versioned data, every run is traceable in MLflow, and new models deploy through CI without manual steps.</p></div>
       <ul class="pills stack-pills reveal"><li>DVC</li><li>MLflow</li><li>DagsHub</li><li>GitHub Actions</li><li>Scikit-learn</li><li>Docker</li><li>Python</li></ul>
       <div class="cta-row reveal">
-        <a class="btn btn-neon magnetic" href="https://github.com/kirantushar10/Machine-Learning-Pipeline-with-DVC-MLflow-and-DagsHub" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn btn-neon magnetic" href="https://github.com/kirantushar10/Machine-Learning-Pipeline-with-DVC-MLflow-and-DagsHub" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
         <a class="btn btn-outline magnetic" href="#/contact">Get in Touch</a>
       </div>
     </section>
@@ -2486,8 +2660,8 @@ a,button{-webkit-tap-highlight-color:transparent}
         <p class="k">Get in touch</p>
         <a class="big-link" href="mailto:kirantushar10@gmail.com">kirantushar10@gmail.com</a>
         <div class="social-row">
-          <a class="btn btn-outline magnetic" href="https://github.com/kirantushar10" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn btn-outline magnetic" href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-outline magnetic" href="https://github.com/kirantushar10" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-outline magnetic" href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
       <div class="meta-rows case-meta reveal">
@@ -2525,8 +2699,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       <nav class="foot-col" aria-label="Elsewhere">
         <p class="k">Elsewhere</p>
         <a href="mailto:kirantushar10@gmail.com">kirantushar10@gmail.com</a>
-        <a href="https://github.com/kirantushar10" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/kirantushar10" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/kirantushar10" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </nav>
     </div>
     <div class="foot-base">
@@ -2536,15 +2710,17 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 </footer>
 
-<div id="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palette-box"><input id="paletteInput" type="text" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" aria-label="Search pages and projects" placeholder="Home · Work · Experience · About · Contact"><ul id="paletteList" role="listbox" aria-label="Pages and projects"></ul><p class="palette-foot">↑↓ · ENTER · ESC</p></div></div>
+<div id="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="palette-box"><input id="paletteInput" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="paletteList" aria-autocomplete="list" aria-label="Search pages and projects" placeholder="Home · Work · Experience · About · Contact"><ul id="paletteList" role="listbox" aria-label="Pages and projects"></ul><p class="palette-foot">↑↓ · ENTER · ESC</p></div></div>
 
-<script is:inline src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous"></script>
 <script is:inline>
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var highlightLabel = null, scrollVel = 0;
   var finePointer = window.matchMedia("(pointer: fine)").matches;
+  function escapeHTML(str){ return String(str).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   if (reduced) document.body.classList.add("reduced");
 
   /* ---------- boot sequence (skippable, <1.2s) ---------- */
@@ -2577,8 +2753,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       frames++;
       if (now - fpsLast >= 500){
         var measured = frames * 1000 / (now - fpsLast);
-        fpsSmooth = fpsSmooth * .75 + Math.min(60, measured) * .25;
-        fpsEl.textContent = Math.max(48, Math.min(60, Math.round(fpsSmooth)));
+        fpsSmooth = fpsSmooth * .75 + Math.min(240, measured) * .25;
+        fpsEl.textContent = Math.round(fpsSmooth);
         frames = 0; fpsLast = now;
       }
       requestAnimationFrame(fpsLoop);
@@ -2632,7 +2808,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   }
   window.__lenis = lenis;
   function scrollToEl(el){
-    if (lenis) lenis.scrollTo(el, { offset: -64, duration: 1.2 });
+    if (lenis) lenis.scrollTo(el, { offset: -76, duration: 1.2 });
     else el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   }
   window.__scrollToEl = scrollToEl;
@@ -2640,7 +2816,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     a.addEventListener("click", function(e){
       var id = a.getAttribute("href");
       if (id.length < 2 || id.indexOf("#/") === 0 || a.id === "backTop" || a.classList.contains("skip-link")) return;
-      var el = document.querySelector(id);
+      var el = document.getElementById(id.slice(1));
       if (!el) return;
       e.preventDefault();
       scrollToEl(el);
@@ -2666,6 +2842,10 @@ a,button{-webkit-tap-highlight-color:transparent}
   }
   nav.addEventListener("click", function(e){
     if (e.target.closest && e.target.closest("a")) closeMenu(false);
+  });
+  document.addEventListener("click", function(e){
+    if (nav.classList.contains("open") && !(e.target.closest && e.target.closest("header")))
+      closeMenu(false);
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape") closeMenu(true);
@@ -2703,12 +2883,12 @@ a,button{-webkit-tap-highlight-color:transparent}
         var av=a[1].indexOf(focus)>-1?0:1, bv=b[1].indexOf(focus)>-1?0:1; return av-bv;
       });
       if (order[0][1].indexOf(focus)===-1)
-        order.unshift(["route","<b>"+focus+"</b> <span class='arrow'>→</span> Agentic AI"]);
+        order.unshift(["route","<b>"+escapeHTML(focus)+"</b> <span class='arrow'>→</span> Agentic AI"]);
       order = order.slice(0,5);
     }
     var saved = traceLines; traceLines = order;
     if (reduced){ renderTrace(order.length,null); traceLines=saved; return; }
-    var plain = order.map(function(l){ var d=document.createElement("div"); d.innerHTML=l[1]; return d.textContent; });
+    var plain = order.map(function(l){ return l[1].replace(/<[^>]*>/g, ""); });
     var li=0, ci=0;
     (function type(){
       if (token!==traceToken){ traceLines=saved; return; }
@@ -2717,7 +2897,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       }
       if (li>=order.length){ renderTrace(li,null);
         setTimeout(function(){ if(token===traceToken){traceLines=saved; window.__startTrace(focus);} },5200); return; }
-      if (ci<=plain[li].length){ renderTrace(li, plain[li].slice(0,ci).replace(/&/g,"&amp;")); ci++; setTimeout(type,24); }
+      if (ci<=plain[li].length){ renderTrace(li, escapeHTML(plain[li].slice(0,ci))); ci++; setTimeout(type,24); }
       else { renderTrace(li+1,null); li++; ci=0; setTimeout(type,320); }
     })();
   };
@@ -2727,14 +2907,23 @@ a,button{-webkit-tap-highlight-color:transparent}
   var marquee = document.getElementById("marquee");
   var items = [];
   document.querySelectorAll("#skills .skill-panel .pills li").forEach(function(li){ items.push(li.textContent); });
-  var chipHTML = items.map(function(s){ return "<span class='marquee-chip'><i></i>" + s + "</span>"; }).join("");
-  marquee.innerHTML = chipHTML + chipHTML;
+  for (var copy = 0; copy < 2; copy++) items.forEach(function(s){
+    var chip = document.createElement("span"); chip.className = "marquee-chip";
+    chip.appendChild(document.createElement("i"));
+    chip.appendChild(document.createTextNode(s));
+    marquee.appendChild(chip);
+  });
 
   /* ---------- about statement word reveal ---------- */
   var statement = document.getElementById("statement");
   if (!reduced && statement){
     var words = statement.textContent.trim().split(/\s+/);
-    statement.innerHTML = words.map(function(w){ return "<span class='w'>" + w + "</span>"; }).join(" ");
+    statement.textContent = "";
+    words.forEach(function(w, i){
+      if (i) statement.appendChild(document.createTextNode(" "));
+      var sp = document.createElement("span"); sp.className = "w"; sp.textContent = w;
+      statement.appendChild(sp);
+    });
     var wordEls = statement.querySelectorAll(".w");
     wordEls.forEach(function(w, i){ w.style.transitionDelay = (i * 32) + "ms"; });
   }
@@ -3241,7 +3430,8 @@ a,button{-webkit-tap-highlight-color:transparent}
   /* ---------- v3: scramble decode (resolves to exact text) ---------- */
   function scramble(el){
     if(reduced||!el||el.dataset.scrambled) return; el.dataset.scrambled="1";
-    var orig=el.textContent, glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·—/", start=performance.now();
+    var orig=el.textContent; if(!el.getAttribute("aria-label")) el.setAttribute("aria-label",orig);
+    var glyphs="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·—/", start=performance.now();
     (function frame(now){
       var q=Math.min(1,(now-start)/750), reveal=Math.floor(orig.length*q), out="";
       for(var i=0;i<orig.length;i++)
@@ -3337,11 +3527,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     journeyRing.style.strokeDashoffset=(113*(1-Math.max(0,Math.min(1,rail.scrollLeft/max)))).toFixed(1);
   }
   rail.addEventListener("scroll",railProgressUI,{passive:true}); railProgressUI();
-  if(!reduced&&finePointer&&innerWidth>1020&&workSec){
-    var sticky=document.createElement("div"); sticky.className="work-sticky";
-    while(workSec.firstChild) sticky.appendChild(workSec.firstChild);
-    workSec.appendChild(sticky); workSec.classList.add("journey"); journeyOn=true;
-    var jTick=false;
+  if(!reduced&&finePointer&&workSec){
+    var sticky=null, journeyDead=false, jTick=false;
     function journeyUpdate(){
       jTick=false; if(!journeyOn) return;
       var r=workSec.getBoundingClientRect(), vh=innerHeight;
@@ -3350,15 +3537,40 @@ a,button{-webkit-tap-highlight-color:transparent}
       var max=Math.max(0,rail.scrollWidth-rail.clientWidth);
       if(Math.abs(rail.scrollLeft-q*max)>1) rail.scrollLeft=q*max;
     }
+    function journeySetup(){
+      if(journeyOn||journeyDead||sticky||innerWidth<=1020) return;
+      sticky=document.createElement("div"); sticky.className="work-sticky";
+      while(workSec.firstChild) sticky.appendChild(workSec.firstChild);
+      workSec.appendChild(sticky); workSec.classList.add("journey"); journeyOn=true;
+      journeyUpdate();
+    }
+    function journeyTeardown(){
+      journeyOn=false; workSec.classList.remove("journey");
+      if(sticky){
+        while(sticky.firstChild) workSec.appendChild(sticky.firstChild);
+        sticky.remove(); sticky=null;
+      }
+    }
     window.addEventListener("scroll",function(){
-      if(!jTick){jTick=true;requestAnimationFrame(journeyUpdate);}},{passive:true});
-    journeyUpdate();
-    /* manual rail interaction hands control back */
-    ["pointerdown","keydown"].forEach(function(ev){
-      rail.addEventListener(ev,function(){ journeyOn=false; workSec.classList.remove("journey"); });
+      if(journeyOn&&!jTick){jTick=true;requestAnimationFrame(journeyUpdate);}},{passive:true});
+    /* resize/orientation across the desktop breakpoint sets up or fully
+       tears down the journey (no 230vh sticky section left on mobile) */
+    var journeyResizeT=null;
+    window.addEventListener("resize",function(){
+      clearTimeout(journeyResizeT);
+      journeyResizeT=setTimeout(function(){
+        if(innerWidth<=1020) journeyTeardown(); else journeySetup();
+      },160);
     });
-    [railPrev,railNext].forEach(function(b){ if(b)b.addEventListener("click",function(){
-      journeyOn=false; workSec.classList.remove("journey"); });});
+    journeySetup();
+    /* manual rail interaction hands control back for good */
+    function journeyHandBack(){
+      journeyDead=true; journeyOn=false; workSec.classList.remove("journey");
+    }
+    ["pointerdown","keydown"].forEach(function(ev){
+      rail.addEventListener(ev,journeyHandBack);
+    });
+    [railPrev,railNext].forEach(function(b){ if(b)b.addEventListener("click",journeyHandBack);});
   }
   /* ---------- v3: command palette (existing sections/projects) ---------- */
   var palette=document.getElementById("palette"), pInput=document.getElementById("paletteInput"),
@@ -3401,7 +3613,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     pSel=Math.max(0,Math.min(pSel,shownItems.length-1));
     pList.innerHTML=shownItems.length?shownItems.map(function(it,i){
       return "<li role='option' id='pal-opt-"+i+"' aria-selected='false' data-i='"+pItems.indexOf(it)+"'><span>"+
-        it.label.replace(/&/g,"&amp;")+"</span><small>"+it.kind+"</small></li>";}).join("")
+        escapeHTML(it.label)+"</span><small>"+escapeHTML(it.kind)+"</small></li>";}).join("")
       :"<li aria-disabled='true'><span>No matches</span><small>ESC</small></li>";
     pList.querySelectorAll("li[data-i]").forEach(function(li,i){
       li.addEventListener("mouseenter",function(){if(pSel!==i){pSel=i;paintSel();}});
@@ -3414,9 +3626,10 @@ a,button{-webkit-tap-highlight-color:transparent}
     var cb=document.getElementById("cmdBtn"); if(cb)cb.setAttribute("aria-expanded","true");
     if(window.__lenis&&window.__lenis.stop)window.__lenis.stop();
     document.documentElement.style.overflow="hidden";
+    pInput.setAttribute("aria-expanded","true");
     pInput.value=""; pSel=0; renderPalette(); setTimeout(function(){pInput.focus();},30); }
   function closePalette(){ if(!palette.classList.contains("open"))return;
-    palette.classList.remove("open");
+    palette.classList.remove("open"); pInput.setAttribute("aria-expanded","false");
     var cb=document.getElementById("cmdBtn"); if(cb)cb.setAttribute("aria-expanded","false");
     if(window.__lenis&&window.__lenis.start)window.__lenis.start();
     document.documentElement.style.overflow="";
@@ -3428,7 +3641,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         var el=document.getElementById(it.section); if(el) scrollToEl(el);
       } else location.hash="#"+it.section;
     }
-    else if(it.url){ window.open(it.url,"_blank","noopener"); } }
+    else if(it.url){ window.open(it.url,"_blank","noopener,noreferrer"); } }
   var cmdBtn=document.getElementById("cmdBtn");
   if(cmdBtn) cmdBtn.addEventListener("click",openPalette);
   document.addEventListener("keydown",function(e){
@@ -3453,7 +3666,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var views = {};
+  var views = Object.create(null);
   document.querySelectorAll(".view").forEach(function(v){ views[v.dataset.view] = v; });
   var wipe = document.getElementById("pageWipe");
   var wipeLabel = document.getElementById("pageWipeLabel");
@@ -3473,7 +3686,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     "case-agentic-search-engine":"/work/agentic-search-engine",
     "case-end-to-end-ml-pipeline":"/work/end-to-end-ml-pipeline" };
   var SECTIONS = ["about","experience","skills","work","more-builds","education","contact"];
-  var current = "home", navToken = 0, savedScroll = {}, lastHash = location.hash || "#/";
+  var current = "home", navToken = 0, savedScroll = Object.create(null), lastHash = location.hash || "#/";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
   function parse(hash){
@@ -3481,12 +3694,15 @@ a,button{-webkit-tap-highlight-color:transparent}
       return { view: "home", section: hash === "#top" ? "top" : null };
     if (hash.indexOf("#/work/") === 0){
       var slug = hash.slice(7);
-      if (views["case-" + slug]) return { view: "case-" + slug };
+      if (/^[a-z0-9-]+$/.test(slug) &&
+          Object.prototype.hasOwnProperty.call(views, "case-" + slug))
+        return { view: "case-" + slug };
       return { view: "work" };
     }
     if (hash.indexOf("#/") === 0){
       var name = hash.slice(2);
-      if (views[name] && name !== "home") return { view: name };
+      if (name !== "home" && Object.prototype.hasOwnProperty.call(views, name))
+        return { view: name };
       return { view: "home" };
     }
     var id = hash.slice(1);
@@ -3525,7 +3741,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       var el = document.getElementById(opts.section);
       if (el){
         if (window.__scrollToEl && !opts.instant) window.__scrollToEl(el);
-        else jumpTo(el.getBoundingClientRect().top + window.scrollY - 64);
+        else jumpTo(el.getBoundingClientRect().top + window.scrollY - 76);
       }
     }
     if (opts && opts.focus){
@@ -3640,7 +3856,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       function hot(){
         clear(); svg.classList.add("dim"); node.classList.add("hot");
         (node.getAttribute("data-edges") || "").split(" ").forEach(function(id){
-          var e = id && svg.querySelector("#" + id);
+          var e = id && svg.querySelector("#" + (window.CSS && CSS.escape ? CSS.escape(id) : id));
           if (e) e.classList.add("hot");
         });
       }
@@ -3806,7 +4022,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         if (wasHot) return;
         svg.classList.add("dim"); node.classList.add("hot");
         (node.getAttribute("data-edges") || "").split(" ").forEach(function(id){
-          var e = id && svg.querySelector("#" + id);
+          var e = id && svg.querySelector("#" + (window.CSS && CSS.escape ? CSS.escape(id) : id));
           if (e) e.classList.add("hot");
         });
       });
